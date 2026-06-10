@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>GrabMaster</title>
+    <script src="reset-on-refresh.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="screen home-screen">
+      <h1 class="message-title">ยินดีต้อนรับเข้าสู่โลกของมาสเตอร์</h1>
+
+      <form class="answer-form" novalidate>
+        <label class="home-question" for="master-answer">มาสเตอร์ชอบอะไรมากที่สุด</label>
+        <input
+          class="answer-input"
+          id="master-answer"
+          name="answer"
+          type="text"
+          autocomplete="off"
+        />
+        <p class="input-error" id="answer-error" hidden>ตอบผิดแล้วน้า</p>
+      </form>
+
+      <a class="heart-button" href="page2.html" aria-label="ไปหน้าที่สอง" id="heart-link">
+        <img src="heart.png" alt="หัวใจ" />
+      </a>
+    </main>
+
+    <script>
+      const answerInput = document.querySelector("#master-answer");
+      const answerError = document.querySelector("#answer-error");
+      const answerForm = document.querySelector(".answer-form");
+      const heartLink = document.querySelector("#heart-link");
+
+      function isCorrectAnswer() {
+        return answerInput.value.includes("เพลง");
+      }
+
+      function checkAnswer(event) {
+        if (isCorrectAnswer()) {
+          answerError.hidden = true;
+          return;
+        }
+
+        event.preventDefault();
+        answerError.hidden = false;
+        answerInput.focus();
+      }
+
+      heartLink.addEventListener("click", checkAnswer);
+      answerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (isCorrectAnswer()) {
+          location.href = "page2.html";
+          return;
+        }
+
+        answerError.hidden = false;
+        answerInput.focus();
+      });
+      answerInput.addEventListener("input", () => {
+        if (isCorrectAnswer()) {
+          answerError.hidden = true;
+        }
+      });
+    </script>
+  </body>
+</html>

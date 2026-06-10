@@ -1,0 +1,8 @@
+ต๊ะเอ๋/
+*.zip
+bg.jpg
+page10.html
+.vercel/
+node_modules/
+.DS_Store
+Thumbs.db

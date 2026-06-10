@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>GrabMaster</title>
+    <script src="reset-on-refresh.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="video-page">
+    <main class="screen video-screen">
+      <video class="full-video" src="เพลง.mp4" autoplay playsinline controls preload="auto"></video>
+      <button class="play-fallback" type="button" hidden>เล่นคลิป</button>
+    </main>
+
+    <script>
+      const video = document.querySelector(".full-video");
+      const playButton = document.querySelector(".play-fallback");
+
+      function playVideo() {
+        video.play().catch(() => {
+          playButton.hidden = false;
+        });
+      }
+
+      playButton.addEventListener("click", () => {
+        video.play();
+        playButton.hidden = true;
+      });
+
+      video.addEventListener("play", () => {
+        playButton.hidden = true;
+      });
+
+      video.addEventListener("pause", () => {
+        if (video.currentTime < video.duration) {
+          playButton.hidden = false;
+        }
+      });
+
+      video.addEventListener("ended", () => {
+        location.href = "page5.html";
+      });
+
+      window.addEventListener("load", playVideo);
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          if (video.paused) {
+            playButton.hidden = false;
+          }
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>
